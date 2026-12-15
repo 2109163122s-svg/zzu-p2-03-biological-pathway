@@ -163,3 +163,10 @@ python3 "$SKILL_DIR/scripts/build_result_json.py" \
 - `references/bio_nomenclature_rules.md`: Species-aware gene/protein typography, transmembrane docking, interaction polarity, and uncertainty rules.
 - `examples/minimal_pathway_ir.json` & `examples/minimal_edit_patch.json`: `[EXAMPLE ONLY]` synthetic minimal inputs demonstrating full workflow syntax.
  
+
+
+## 质量门禁、来源守恒与异常处置
+1. **调控方向与实体零编造**：严格区分激活（`->`）、抑制（`-|`）与结合关系，所有分子实体与亚细胞定位均须绑定原文证据；未提及的中间步骤显式标注 `not_reported`，严禁擅自补全。
+2. **校验闭环**：交付前运行 `scripts/render_and_audit_pathway.py` 检查箭头方向、图例一致性、文本重叠与画布越界。
+3. **双交付标准**：同时交付分层可编辑 SVG 源文件与高清导出件（PNG/PDF）。
+4. **异常处置**：材料中存在相互矛盾的调控描述时，保留冲突项并标记 `needs_human_review`。
